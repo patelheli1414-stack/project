@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+body{
+margin:0;
+min-height:100vh;
+background:linear-gradient(135deg,#f61558,#f5bad5);
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Times New Roman', Times, serif ;
+color:white;
+overflow:hidden;
+}
+
+.box{
+text-align:center;
+width:90%;
+max-width:350px;
+z-index:2;
+}
+
+input{
+padding:10px;
+border-radius:20px;
+border:none;
+margin-top:10px;
+width:80%;
+text-align:center;
+}
+
+button{
+margin-top:10px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#ff4d6d;
+color:white;
+}
+
+.hidden{display:none;}
+
+.flower{
+position:absolute;
+bottom:-50px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0) scale(0.5);opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-110vh) scale(1.5);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<div id="step1">
+<h2 id="wish"></h2>
+<button onclick="nextStep()">Next ➝</button>
+</div>
+
+<div id="step2" class="hidden">
+<h2>I have something special for you 💫</h2>
+<button onclick="showPass()">Continue ➝</button>
+</div>
+
+<div id="step3" class="hidden">
+<h2>Guess the password 🔐</h2>
+<input type="password" id="pass">
+<br>
+<button onclick="check()">Unlock</button>
+</div>
+
+</div>
+
+<audio autoplay loop>
+<source src="sajna.mp3">
+</audio>
+
+<script>
+
+// TEXT
+let text=[
+"Today feels a little more special… 💫",
+"I khow you don't make a big deal out of today...but for me it's a day to appreciate you a little extra ❤️",
+"HAPPY BIRTHDAY✨"
+];
+
+let i=0,j=0;
+
+function type(){
+if(i<text.length){
+if(j<text[i].length){
+wish.innerHTML+=text[i][j++];
+setTimeout(type,40);
+}else{
+wish.innerHTML+="<br><br>";
+i++;j=0;
+setTimeout(type,500);
+}
+}
+}
+type();
+
+// FLOW
+function nextStep(){
+step1.classList.add("hidden");
+step2.classList.remove("hidden");
+}
+
+function showPass(){
+step2.classList.add("hidden");
+step3.classList.remove("hidden");
+}
+
+// PASSWORD
+function check(){
+if(pass.value.toLowerCase()=="bitcoin"){
+window.location.href="main.html";
+}else{
+alert("Wrong password 😜");
+}
+}
+
+// FLOWERS
+setInterval(()=>{
+let f=document.createElement("div");
+let arr=["🌸","🌹","💐"];
+f.innerHTML=arr[Math.floor(Math.random()*3)];
+f.className="flower";
+f.style.left=Math.random()*100+"%";
+f.style.fontSize=(20+Math.random()*30)+"px";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),6000);
+},300);
+
+</script>
+
+</body>
+</html>

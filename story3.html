@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+background:#cb6483;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+font-family:sans-serif;
+}
+
+/* CONTAINER */
+.container{
+width:100%;
+max-width:420px;
+text-align:center;
+padding:10px;
+}
+
+/* SLIDER */
+.slider{
+width:100%;
+height:80vh; /* BIG SCREEN */
+max-height:600px;
+overflow:hidden;
+border-radius:20px;
+position:relative;
+background:rgb(233, 231, 231); /* for empty space */
+}
+
+/* SLIDES */
+.slides{
+display:flex;
+height:100%;
+transition:transform 0.5s ease-in-out;
+}
+
+/* EACH IMAGE */
+.slides img{
+width:100%;
+height:100%;
+object-fit:contain; /* 🔥 IMPORTANT */
+flex-shrink:0;
+background:rgb(245, 239, 239);
+}
+
+/* BUTTON */
+button{
+margin-top:15px;
+padding:12px;
+width:100%;
+border:none;
+border-radius:25px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+}
+h3{
+    color: aliceblue;
+}
+</style>
+</head>
+
+<body>
+<audio src="sajna.mpeg" autoplay loop></audio>
+<div class="container">
+
+<h3>Our Moments 📸</h3>
+
+<div class="slider">
+    <div class="slides" id="slides">
+        <img src="images/image1.jpeg">
+        <img src="images/image2.jpeg">
+        <img src="images/image3.jpeg">
+        <img src="images/image4.jpeg">
+        <img src="images/image5.jpeg">
+        <img src="images/image6.jpeg">
+    </div>
+</div>
+
+<button onclick="next()">Next ➝</button>
+
+</div>
+
+<script>
+let i = 0;
+let slides = document.getElementById("slides");
+let total = slides.children.length;
+
+// AUTO SLIDE
+setInterval(()=>{
+    i = (i + 1) % total;
+    updateSlide();
+}, 4000);
+
+// UPDATE FUNCTION
+function updateSlide(){
+    slides.style.transform = `translateX(-${i * 100}%)`;
+}
+
+// SWIPE VARIABLES
+let startX = 0;
+let endX = 0;
+
+// TOUCH START
+slides.addEventListener("touchstart", (e)=>{
+    startX = e.touches[0].clientX;
+});
+
+// TOUCH END
+slides.addEventListener("touchend", (e)=>{
+    endX = e.changedTouches[0].clientX;
+    handleSwipe();
+});
+
+// SWIPE LOGIC
+function handleSwipe(){
+    let diff = startX - endX;
+
+    if(Math.abs(diff) > 50){ // minimum swipe distance
+
+        if(diff > 0){
+            // swipe left → next
+            i = (i + 1) % total;
+        } else {
+            // swipe right → previous
+            i = (i - 1 + total) % total;
+        }
+
+        updateSlide();
+    }
+}
+
+// NEXT PAGE
+function next(){
+    window.location.href="story4.html";
+}
+</script>
+
+</body>
+</html>

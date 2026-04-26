@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+min-height:100vh;
+background:#cb6483;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+text-align:center;
+}
+button{margin-top:20px;}
+</style>
+</head>
+
+<body>
+    <audio id="bgm" src="sajna.mpeg" loop></audio>
+<div>
+<h2>How We Met 💍</h2>
+<p> 
+Just a small reminder… 💫  
+This song will always take me back to where it all began ❤️
+</p>
+
+<audio controls style="width:100%">
+<source src="sajna.mpeg">
+</audio>
+
+<button onclick="next()">Next</button>
+</div>
+
+<script>
+function next(){window.location.href="story2.html";}
+
+document.body.addEventListener("click", function () {
+    document.getElementById("bgm").play();
+});
+</script>
+
+</body>
+</html>

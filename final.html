@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{margin:0;background:#cb6483;color:white;display:flex;justify-content:center;align-items:center;min-height:100vh;text-align:center;}
+.heart{position:absolute;animation:float 5s linear infinite;}
+@keyframes float{0%{transform:translateY(0);}100%{transform:translateY(-100vh);}}
+</style>
+</head>
+
+<body>
+<audio src="sajna.mpeg" autoplay loop></audio>
+<div>
+<h1>Once again Happy Birthday ❤️</h1>
+</div>
+
+<script>
+setInterval(()=>{
+let h=document.createElement("div");
+h.innerHTML="❤️";
+h.className="heart";
+h.style.left=Math.random()*100+"%";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},300);
+</script>
+
+</body>
+</html>

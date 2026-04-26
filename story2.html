@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+background:#cb6483;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:15px;
+font-family:sans-serif;
+color:white;
+}
+
+/* MAIN */
+.container{
+width:100%;
+max-width:350px;
+text-align:center;
+}
+
+/* TOP TEXT */
+.intro{
+margin-bottom:15px;
+font-size:16px;
+opacity:0;
+transition:1s;
+}
+
+/* CHAT BOX */
+.chat{
+background:#e5ddd5;
+padding:10px;
+border-radius:10px;
+height:400px;
+overflow-y:auto;
+display:flex;
+flex-direction:column;
+opacity:0;
+transform:translateY(20px);
+transition:1s;
+}
+
+/* SHOW ANIMATION */
+.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* MESSAGES */
+.msg{
+padding:8px 10px;
+margin:5px;
+border-radius:10px;
+max-width:70%;
+word-wrap:break-word;
+}
+
+.left{
+background:white;
+color:black;
+align-self:flex-start;
+}
+
+.right{
+background:#dcf8c6;
+color:black;
+align-self:flex-end;
+}
+
+/* BUTTON */
+.next-btn{
+width:100%;
+margin-top:10px;
+padding:12px;
+border:none;
+border-radius:25px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+display:none;
+}
+</style>
+</head>
+
+<body>
+<audio src="sajna.mpeg" autoplay loop></audio>
+<div class="container">
+
+    <!-- INTRO MESSAGE -->
+    <div class="intro" id="intro">
+        And then… it all started with a simple text 💬
+    </div>
+
+    <!-- CHAT -->
+    <div class="chat" id="chat"></div>
+
+    <!-- BUTTON -->
+    <button class="next-btn" id="nextBtn" onclick="next()">Next ➝</button>
+
+</div>
+
+<script>
+
+// SHOW INTRO
+setTimeout(()=>{
+    intro.classList.add("show");
+},300);
+
+// SHOW CHAT AFTER DELAY
+setTimeout(()=>{
+    chat.classList.add("show");
+    startChat();
+},1500);
+
+
+// CHAT DATA
+let msgs = [
+
+["Penda nu box 6 k?","left"],
+["Aa jan vala khay giya ","right"],
+
+["Thik che… pa6u koi ape to… mokli ap j… Jiyan through","left"],
+["Ni made have badha nu apay gayu ","right"],
+
+["Thik 6","left"],
+["Ha ","right"],
+
+["Hey! 🙋‍♂️\nYour name? 😬\nAgar number save karna ho to kis name se karu!!\nBride Squad to nahi sakta!!","left"],
+["Heli","right"],
+
+["Okay...\nBTW Jainish this side 🙋‍♂️","left"],
+["I know 😁","right"]
+
+];
+let i = 0;
+
+// START CHAT
+function startChat(){
+    show();
+}
+
+// SHOW MESSAGES
+function show(){
+if(i < msgs.length){
+
+let d = document.createElement("div");
+d.className = "msg " + msgs[i][1];
+d.innerText = msgs[i][0];
+
+chat.appendChild(d);
+
+// auto scroll
+chat.scrollTop = chat.scrollHeight;
+
+i++;
+setTimeout(show, 1000);
+
+}else{
+    // show button when chat ends
+    nextBtn.style.display="block";
+}
+}
+
+// NEXT PAGE
+function next(){
+window.location.href="story3.html";
+}
+
+</script>
+
+</body>
+</html>
